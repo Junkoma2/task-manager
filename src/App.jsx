@@ -393,7 +393,7 @@ export default function App() {
   const emptyState = !hasTasks
     ? {
         text: 'タスクを追加してみましょう',
-        sub: 'リスト末尾の＋ボタンから追加できます',
+        sub: '下のボタンから追加できます',
       }
     : !hasVisibleTopLevel
       ? {
@@ -447,18 +447,6 @@ export default function App() {
         <section className="task-section" aria-label="タスク一覧">
           <div className="task-summary">
             <span id="open-count">残り{remaining}件</span>
-            {hasCompleted && (
-              <button
-                id="clear-completed"
-                type="button"
-                className={confirmingId === 'clear' ? 'is-confirming' : ''}
-                onClick={() => requestConfirm('clear', clearCompletedTasks)}
-              >
-                {confirmingId === 'clear'
-                  ? tasks.filter(t => t.completed).length + '件を削除（確認）'
-                  : '完了済みを削除'}
-              </button>
-            )}
           </div>
           {hasTasks && (
             <div className="sort-bar">
@@ -478,6 +466,7 @@ export default function App() {
             </div>
           )}
           <ul className="task-list" id="task-list">
+            <AddTaskRow ref={addTaskRowRef} onAdd={addTask} hideWhenClosed={!hasTasks} />
             {visibleTopLevel.map(task => (
               <TaskItem
                 key={task.id}
@@ -494,7 +483,6 @@ export default function App() {
                 completedFilterSettings={settings}
               />
             ))}
-            <AddTaskRow ref={addTaskRowRef} onAdd={addTask} />
           </ul>
           {emptyState && (
             <div className="empty-state" id="empty-state" aria-live="polite">
@@ -523,6 +511,20 @@ export default function App() {
                   </button>
                 </div>
               )}
+            </div>
+          )}
+          {hasCompleted && (
+            <div className="task-footer">
+              <button
+                id="clear-completed"
+                type="button"
+                className={confirmingId === 'clear' ? 'is-confirming' : ''}
+                onClick={() => requestConfirm('clear', clearCompletedTasks)}
+              >
+                {confirmingId === 'clear'
+                  ? tasks.filter(t => t.completed).length + '件を削除（確認）'
+                  : '完了済みを削除'}
+              </button>
             </div>
           )}
         </section>
@@ -603,7 +605,7 @@ function MenuPopup({ onClose, onSettingsOpen, onHelpOpen, onCheckUpdate, onProgr
   )
 }
 
-const AddTaskRow = forwardRef(function AddTaskRow({ onAdd }, ref) {
+const AddTaskRow = forwardRef(function AddTaskRow({ onAdd, hideWhenClosed = false }, ref) {
   const [isOpen, setIsOpen] = useState(false)
   const [title, setTitle] = useState('')
   const [dueDate, setDueDate] = useState('')
@@ -658,6 +660,7 @@ const AddTaskRow = forwardRef(function AddTaskRow({ onAdd }, ref) {
     return (
       <li
         className="task-add-row"
+        hidden={hideWhenClosed}
         role="button"
         tabIndex={0}
         aria-label="タスクを追加"
@@ -1165,7 +1168,7 @@ function ConfirmModal({ message, onConfirm, onCancel }) {
 const HELP_SECTIONS = [
   {
     title: 'タスクを追加する',
-    body: 'リスト末尾の「＋ タスクを追加」から入力できます。期限日や繰り返しも同じ場所で設定できます。',
+    body: 'リスト先頭の「＋ タスクを追加」から入力できます。期限日や繰り返しも同じ場所で設定できます。',
   },
   {
     title: '子タスクに分解する',
