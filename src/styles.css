@@ -147,14 +147,28 @@ h1 {
   color: #64748b;
 }
 
-.task-summary button {
+.task-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 4px 16px 8px;
+  border-top: 1px solid #eef0f3;
+}
+
+/* 補助操作なので控えめな文字ボタンにする（押しやすさのため高さは44pxを保つ） */
+.task-footer button {
   min-height: 44px;
   border: 0;
   border-radius: 8px;
-  background: #eef1f5;
-  color: #334155;
-  padding: 0 16px;
+  background: transparent;
+  color: #64748b;
+  font-size: 0.85rem;
+  padding: 0 8px;
+  text-decoration: underline;
   cursor: pointer;
+}
+
+.task-footer button:hover {
+  color: #334155;
 }
 
 .task-list {
@@ -432,16 +446,21 @@ h1 {
 .task-add-row {
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 48px;
   padding: 10px 16px;
-  color: #94a3b8;
+  border-bottom: 1px solid #eef0f3;
+  color: #172033;
+  font-weight: 600;
   cursor: pointer;
   user-select: none;
 }
 
+.task-add-row[hidden] {
+  display: none;
+}
+
 .task-add-row:hover {
-  background: #f8f9fb;
-  color: #64748b;
+  background: #f1f3f7;
 }
 
 .task-add-input {
@@ -570,16 +589,6 @@ h1 {
 }
 
 @media (max-width: 560px) {
-  .app-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .app-menu {
-    width: 100%;
-    justify-content: flex-start;
-  }
-
   .task-row {
     grid-template-columns: auto 1fr auto;
   }
