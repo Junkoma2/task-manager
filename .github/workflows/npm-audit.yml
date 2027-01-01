@@ -3,7 +3,13 @@ name: Dependency Audit
 on:
   schedule:
     - cron: "0 3 * * 1"
+  # 定期実行はリポジトリに動きが無いとGitHubに止められるため、PRでも検査する。
+  pull_request:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   audit:
